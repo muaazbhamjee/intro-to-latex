@@ -1,0 +1,83 @@
+% ============================================================
+% Exercise 4: Figures & Tables
+% ============================================================
+% GOAL: Learn floats, captions, labels, and cross-references.
+%
+% INSTRUCTIONS: Complete each TODO, recompile, and observe.
+% ============================================================
+
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Figures \& Tables in \LaTeX{}}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{A Simple Table}
+
+Table~\ref{tab:comparison} compares two CFD meshes.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mesh comparison for the validation study.}
+  \label{tab:comparison}
+  \begin{tabular}{@{} lccc @{}}
+    \toprule
+    \textbf{Mesh} & \textbf{Cells} & \textbf{$y^{+}$} & \textbf{Runtime (h)} \\
+    \midrule
+    Coarse & 50\,000  & 5.2 & 2.1 \\
+    Fine   & 200\,000 & 1.1 & 8.7 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% TODO 1: Add a third row to the table above (e.g., "Extra Fine").
+% TODO 2: Create a NEW table below with data from your own research or
+%          a made-up experiment. Remember: \caption THEN \label.
+
+
+\section{Including a Figure}
+
+% Since we don't have an actual image, we'll use a TikZ placeholder.
+% In your own work, replace this with \includegraphics.
+
+\begin{figure}[htbp]
+  \centering
+  % Placeholder box --- replace with:
+  % \includegraphics[width=0.7\linewidth]{figures/your-image.png}
+  \fbox{\parbox{0.6\linewidth}{\centering\vspace{3cm}
+    \textit{[Your figure here]}\\
+    Use \texttt{\textbackslash includegraphics} to insert a real image.
+  \vspace{3cm}}}
+  \caption{Placeholder for a research figure.}
+  \label{fig:placeholder}
+\end{figure}
+
+As shown in Figure~\ref{fig:placeholder}, the results indicate\ldots
+
+% TODO 3: Add a real image. Save any .png or .jpg to this folder and
+%          use \includegraphics to display it. Update the caption.
+
+% TODO 4: Create a second figure below and cross-reference it in text.
+
+
+\section{Cross-References}
+
+% TODO 5: Write a short paragraph that references BOTH the table
+%          and the figure using \ref{} or \autoref{}.
+%          Example: "As shown in Table~\ref{tab:comparison} and
+%                    Figure~\ref{fig:placeholder}, ..."
+
+
+\end{document}

@@ -1,0 +1,219 @@
+% ============================================================
+% Sample Journal-Style Article
+% ============================================================
+% This template demonstrates the structure and conventions of
+% a typical engineering journal paper. Adapt it for your own
+% submissions by replacing the content and choosing the
+% appropriate document class (e.g. elsarticle, IEEEtran).
+% ============================================================
+
+\documentclass[12pt, a4paper]{article}
+
+% --- Packages -----------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[numbers, sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+% --- Meta ---------------------------------------------------
+\title{Numerical Investigation of Flow Over a Circular Cylinder
+       at Moderate Reynolds Numbers}
+
+\author{
+  A.~Researcher\textsuperscript{1,*} \and
+  B.~Collaborator\textsuperscript{1} \and
+  C.~Supervisor\textsuperscript{1}
+}
+
+\date{
+  \textsuperscript{1}Department of Mechanical and Aeronautical Engineering,
+  University of Pretoria, Pretoria, South Africa \\[4pt]
+  \textsuperscript{*}Corresponding author: \href{mailto:a.researcher@up.ac.za}{a.researcher@up.ac.za}
+}
+
+% ============================================================
+\begin{document}
+\maketitle
+
+% --- Abstract -----------------------------------------------
+\begin{abstract}
+  This study presents a numerical investigation of two-dimensional
+  incompressible flow over a circular cylinder at Reynolds numbers
+  ranging from \num{100} to \num{1000}. Simulations were performed
+  using the finite volume method with the SIMPLE algorithm for
+  pressure--velocity coupling. The computed Strouhal numbers and
+  drag coefficients are compared against published experimental data.
+  Good agreement is observed for $\text{Re} \leq 500$, while
+  discrepancies at higher Reynolds numbers suggest the need for
+  three-dimensional modelling.
+\end{abstract}
+
+\textbf{Keywords:} computational fluid dynamics; circular cylinder;
+vortex shedding; finite volume method
+
+% --- Body --------------------------------------------------
+\section{Introduction}\label{sec:intro}
+
+Flow around a circular cylinder is a canonical problem in fluid
+mechanics, exhibiting a rich variety of phenomena including boundary
+layer separation, vortex shedding, and turbulent wake
+dynamics~\citep{williamson1996}. Accurate prediction of the shedding
+frequency (characterised by the Strouhal number, $\text{St}$) and the
+drag coefficient ($C_D$) remains a benchmark for computational fluid
+dynamics (CFD) solvers~\citep{versteeg2007}.
+
+The Reynolds number is defined as:
+\begin{equation}\label{eq:reynolds}
+  \text{Re} = \frac{\rho U_\infty D}{\mu}
+\end{equation}
+where $\rho$ is the fluid density, $U_\infty$ is the free-stream
+velocity, $D$ is the cylinder diameter, and $\mu$ is the dynamic
+viscosity.
+
+The objective of this work is to validate a finite volume solver
+against established experimental correlations for $\text{Re} \in
+[100, 1000]$.
+
+
+\section{Mathematical Formulation}\label{sec:formulation}
+
+The governing equations are the incompressible Navier--Stokes
+equations:
+\begin{align}
+  \nabla \cdot \mathbf{u} &= 0
+    \label{eq:continuity} \\
+  \rho \left( \frac{\partial \mathbf{u}}{\partial t}
+  + \mathbf{u} \cdot \nabla \mathbf{u} \right)
+  &= -\nabla p + \mu \nabla^{2} \mathbf{u}
+    \label{eq:momentum}
+\end{align}
+where $\mathbf{u}$ is the velocity vector, $p$ is the pressure,
+and the body forces are neglected.
+
+The Strouhal number is defined as:
+\begin{equation}\label{eq:strouhal}
+  \text{St} = \frac{f \, D}{U_\infty}
+\end{equation}
+where $f$ is the vortex shedding frequency.
+
+
+\section{Numerical Method}\label{sec:method}
+
+\subsection{Computational Domain and Mesh}
+
+The domain extends $20D$ upstream, $40D$ downstream, and $20D$ in
+the cross-stream direction from the cylinder centre. An O-type
+structured mesh is generated around the cylinder with a first cell
+height corresponding to $y^{+} < 1$.
+
+\Cref{tab:mesh} summarises the three mesh levels used for the
+grid independence study.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mesh parameters for the grid independence study.}
+  \label{tab:mesh}
+  \begin{tabular}{@{} lccc @{}}
+    \toprule
+    \textbf{Mesh} & \textbf{Cells} & \textbf{$y^{+}$} & \textbf{Growth ratio} \\
+    \midrule
+    Coarse & \num{25000}  & 2.1 & 1.15 \\
+    Medium & \num{80000}  & 1.0 & 1.10 \\
+    Fine   & \num{200000} & 0.5 & 1.05 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Boundary Conditions}
+
+\begin{itemize}
+  \item \textbf{Inlet:} uniform velocity $U_\infty = \SI{1}{\metre\per\second}$.
+  \item \textbf{Outlet:} zero-gradient (outflow) condition.
+  \item \textbf{Cylinder surface:} no-slip wall.
+  \item \textbf{Top/bottom:} symmetry (slip) condition.
+\end{itemize}
+
+\subsection{Solution Procedure}
+
+The SIMPLE algorithm is used for pressure--velocity coupling with
+second-order upwind spatial discretisation and a second-order implicit
+time scheme. The time step is chosen to maintain a maximum Courant
+number of $\text{Co} < 0.5$.
+
+
+\section{Results and Discussion}\label{sec:results}
+
+\Cref{tab:results} compares the predicted Strouhal number and
+drag coefficient against experimental data.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of computed and experimental results.}
+  \label{tab:results}
+  \begin{tabular}{@{} ccccc @{}}
+    \toprule
+    \textbf{Re} & \textbf{St (CFD)} & \textbf{St (Exp.)} &
+    \textbf{$C_D$ (CFD)} & \textbf{$C_D$ (Exp.)} \\
+    \midrule
+    100  & 0.164 & 0.164 & 1.35 & 1.33 \\
+    200  & 0.196 & 0.197 & 1.34 & 1.32 \\
+    500  & 0.210 & 0.208 & 1.22 & 1.20 \\
+    1000 & 0.215 & 0.210 & 1.05 & 0.98 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+For $\text{Re} \leq 500$, the predicted values agree with
+experimental data to within \SI{2}{\percent}. At $\text{Re} = 1000$,
+the two-dimensional assumption leads to an over-prediction of $C_D$
+by approximately \SI{7}{\percent}, consistent with the onset of
+three-dimensional instabilities reported by \citet{williamson1996}.
+
+% Placeholder for a figure
+\begin{figure}[htbp]
+  \centering
+  \fbox{\parbox{0.7\linewidth}{\centering\vspace{4cm}
+    \textit{[Vorticity contour plot at Re = 200]}\\[4pt]
+    Replace with \texttt{\textbackslash includegraphics\{figures/vorticity.png\}}
+  \vspace{4cm}}}
+  \caption{Instantaneous vorticity field showing the von K\'arm\'an
+           vortex street at $\text{Re} = 200$.}
+  \label{fig:vorticity}
+\end{figure}
+
+\Cref{fig:vorticity} shows the classical von K\'arm\'an vortex
+street at $\text{Re} = 200$, with alternating vortices shed from
+the upper and lower surfaces of the cylinder.
+
+
+\section{Conclusion}\label{sec:conclusion}
+
+A finite volume solver was validated for flow over a circular
+cylinder at $\text{Re} = 100$--$1000$. The results confirm that
+two-dimensional simulations are adequate up to $\text{Re} \approx
+500$, beyond which three-dimensional effects become significant.
+Future work will extend the study to three dimensions using
+large-eddy simulation (LES).
+
+
+% --- Acknowledgements ---------------------------------------
+\section*{Acknowledgements}
+
+The authors gratefully acknowledge the Centre for High Performance
+Computing (CHPC) of South Africa for providing computational
+resources.
+
+% --- References ---------------------------------------------
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

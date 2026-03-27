@@ -1,0 +1,78 @@
+% ============================================================
+% Exercise 3: Mathematics
+% ============================================================
+% GOAL: Typeset equations, symbols, and aligned expressions.
+%
+% INSTRUCTIONS: Complete each TODO, recompile, and observe.
+% ============================================================
+
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Mathematics in \LaTeX{}}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Inline Mathematics}
+
+The quadratic formula is $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
+
+% TODO 1: Write a sentence that includes Einstein's mass--energy
+%          equivalence (E = mc^2) as inline maths.
+
+
+\section{Display Equations}
+
+The Navier--Stokes momentum equation:
+\begin{equation}\label{eq:ns}
+  \rho \left( \frac{\partial \mathbf{u}}{\partial t}
+  + \mathbf{u} \cdot \nabla \mathbf{u} \right)
+  = -\nabla p + \mu \nabla^{2} \mathbf{u} + \mathbf{f}
+\end{equation}
+
+% TODO 2: Write a display equation for Newton's second law (F = ma)
+%          with a label, then reference it in a sentence below.
+
+
+\section{Aligned Equations}
+
+% TODO 3: Use the 'align' environment to write a system of 2--3
+%          equations aligned at the equals sign.
+%          Hint: use & before = and \\ to break lines.
+\begin{align}
+  a &= b + c   \label{eq:first} \\
+  d &= e - f   \label{eq:second}
+\end{align}
+
+
+\section{Matrices}
+
+A rotation matrix:
+\[
+  R = \begin{pmatrix}
+    \cos\theta & -\sin\theta \\
+    \sin\theta &  \cos\theta
+  \end{pmatrix}
+\]
+
+% TODO 4: Write a 3x3 identity matrix using bmatrix (square brackets).
+
+
+\section{Greek Letters and Symbols}
+
+Common symbols: $\alpha$, $\beta$, $\gamma$, $\Delta$, $\Omega$,
+$\infty$, $\partial$, $\nabla$, $\sum$, $\int$.
+
+% TODO 5: Write an integral expression, e.g. the definite integral
+%          of f(x) from a to b.
+
+
+\end{document}

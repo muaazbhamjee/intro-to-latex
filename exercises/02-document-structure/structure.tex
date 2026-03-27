@@ -1,0 +1,61 @@
+% ============================================================
+% Exercise 2: Document Structure
+% ============================================================
+% GOAL: Learn sections, lists, packages, and the preamble.
+%
+% INSTRUCTIONS: Complete each TODO, recompile, and observe.
+% ============================================================
+
+\documentclass[12pt, a4paper]{article}
+
+% --- Preamble ----------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+% TODO 1: Add the 'hyperref' package so that the table of
+%          contents entries become clickable links.
+
+
+\title{My Research Topic}
+\author{Your Name}
+\date{\today}
+
+% --- Document body -----------------------------------------
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+% TODO 2: Write 2--3 sentences introducing a topic you're interested in.
+
+
+\section{Background}
+
+\subsection{Key Concepts}
+% TODO 3: Create a bullet-point list (itemize) with at least 3 items.
+\begin{itemize}
+  \item First concept
+  \item Second concept
+  % add more items here
+\end{itemize}
+
+\subsection{Timeline}
+% TODO 4: Create a numbered list (enumerate) of 3 historical milestones.
+\begin{enumerate}
+  \item 1960 --- Something happened.
+  % add more items here
+\end{enumerate}
+
+\section{Methodology}
+% TODO 5: Write a paragraph and include a footnote using \footnote{...}.
+
+
+\section{Conclusion}
+% TODO 6: Write a short conclusion. Try using \emph{emphasis} somewhere.
+
+
+\end{document}

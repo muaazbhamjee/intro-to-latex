@@ -1,0 +1,214 @@
+% ============================================================
+% LaTeX Quick-Reference Cheatsheet
+% ============================================================
+% Designed to print on a single A4 page (both sides if needed).
+% ============================================================
+
+\documentclass[10pt, a4paper, landscape]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=1.2cm}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% Compact formatting
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{nosep, leftmargin=1.2em}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titleformat{\section}{\normalsize\bfseries\color{blue!70!black}}{}{0em}{}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries \LaTeX{} Quick-Reference Cheatsheet}\\[2pt]
+  {\small University of Pretoria --- Mechanical \& Aeronautical Engineering}
+\end{center}
+
+\begin{multicols}{3}
+
+% ---- Column 1 ----
+
+\section{Document Skeleton}
+\begin{verbatim}
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\title{My Title}
+\author{My Name}
+\begin{document}
+\maketitle
+\tableofcontents
+\section{Intro}
+  Text here.
+\end{document}
+\end{verbatim}
+
+\section{Document Classes}
+\texttt{article} -- papers/reports \\
+\texttt{report} -- theses \\
+\texttt{book} -- textbooks \\
+\texttt{beamer} -- presentations \\
+\texttt{letter} -- correspondence
+
+\section{Text Formatting}
+\verb|\textbf{bold}| \quad \textbf{bold} \\
+\verb|\textit{italic}| \quad \textit{italic} \\
+\verb|\underline{under}| \quad \underline{under} \\
+\verb|\texttt{mono}| \quad \texttt{mono} \\
+\verb|\emph{emphasis}| \quad \emph{emphasis}
+
+\section{Sizes}
+\verb|\tiny| \verb|\scriptsize| \verb|\footnotesize| \\
+\verb|\small| \verb|\normalsize| \verb|\large| \\
+\verb|\Large| \verb|\LARGE| \verb|\huge| \verb|\Huge|
+
+\section{Sections}
+\begin{verbatim}
+\section{...}
+\subsection{...}
+\subsubsection{...}
+\paragraph{...}
+\end{verbatim}
+Starred versions (\verb|\section*{}|) omit numbering.
+
+\section{Lists}
+\begin{verbatim}
+\begin{itemize}
+  \item Bullet point
+\end{itemize}
+
+\begin{enumerate}
+  \item Numbered item
+\end{enumerate}
+
+\begin{description}
+  \item[Term] Definition
+\end{description}
+\end{verbatim}
+
+% ---- Column 2 ----
+
+\section{Mathematics}
+Inline: \verb|$E = mc^2$| \quad $E = mc^2$ \\[3pt]
+Display (numbered):
+\begin{verbatim}
+\begin{equation}\label{eq:x}
+  F = ma
+\end{equation}
+\end{verbatim}
+Display (unnumbered): \verb|\[ F = ma \]|
+
+\textbf{Aligned equations:}
+\begin{verbatim}
+\begin{align}
+  a &= b + c \\
+  d &= e - f
+\end{align}
+\end{verbatim}
+
+\textbf{Common symbols:}\\
+\begin{tabular}{@{} ll @{\quad} ll @{}}
+  \verb|\alpha|   & $\alpha$   & \verb|\beta|     & $\beta$ \\
+  \verb|\gamma|   & $\gamma$   & \verb|\delta|    & $\delta$ \\
+  \verb|\nabla|   & $\nabla$   & \verb|\partial|  & $\partial$ \\
+  \verb|\infty|   & $\infty$   & \verb|\sum|      & $\sum$ \\
+  \verb|\int|     & $\int$     & \verb|\sqrt{x}|  & $\sqrt{x}$ \\
+  \verb|\frac{a}{b}| & $\frac{a}{b}$ & \verb|\dot{x}| & $\dot{x}$ \\
+\end{tabular}
+
+\textbf{Matrices:}
+\begin{verbatim}
+\begin{pmatrix} a & b \\ c & d
+\end{pmatrix}
+\end{verbatim}
+Also: \texttt{bmatrix} $[\,]$, \texttt{vmatrix} $|\,|$.
+
+\section{Figures}
+\begin{verbatim}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8
+    \linewidth]{img.png}
+  \caption{My caption.}
+  \label{fig:img}
+\end{figure}
+\end{verbatim}
+Ref: \verb|Figure~\ref{fig:img}|
+
+% ---- Column 3 ----
+
+\section{Tables}
+\begin{verbatim}
+\begin{table}[htbp]
+  \centering
+  \caption{Results.}
+  \label{tab:res}
+  \begin{tabular}{@{} lcc @{}}
+    \toprule
+    Name & Val & Unit \\
+    \midrule
+    Speed & 5.2 & m/s \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{verbatim}
+Use \texttt{booktabs} for professional rules.
+
+\section{Cross-References}
+\verb|\label{eq:ns}| --- set a label \\
+\verb|\ref{eq:ns}| --- reference number \\
+\verb|\eqref{eq:ns}| --- with parentheses \\
+\verb|\pageref{eq:ns}| --- page number \\
+\verb|\autoref{fig:x}| --- ``Figure 1''
+
+\section{Bibliography (Bib\TeX)}
+\begin{verbatim}
+\cite{key}          % [1]
+\citep{key}         % (Author, 2020)
+\citet{key}         % Author (2020)
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{verbatim}
+Compile: \texttt{pdflatex} $\to$ \texttt{bibtex} $\to$
+\texttt{pdflatex} $\times 2$
+
+\section{Essential Packages}
+\begin{tabular}{@{} l l @{}}
+  \texttt{amsmath}  & equations \\
+  \texttt{graphicx} & images \\
+  \texttt{booktabs} & tables \\
+  \texttt{hyperref} & links \\
+  \texttt{natbib}   & citations \\
+  \texttt{siunitx}  & SI units \\
+  \texttt{geometry} & margins \\
+  \texttt{tikz}     & diagrams \\
+  \texttt{cleveref} & smart refs \\
+  \texttt{listings} & code \\
+\end{tabular}
+
+\section{Git Quick Reference}
+\begin{verbatim}
+git init
+git add .
+git commit -m "message"
+git push origin main
+git pull
+git branch feature
+git checkout feature
+git merge feature
+git log --oneline
+\end{verbatim}
+
+\end{multicols}
+\end{document}

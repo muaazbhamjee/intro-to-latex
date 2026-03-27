@@ -1,0 +1,58 @@
+% ============================================================
+% Exercise 5: Bibliography
+% ============================================================
+% GOAL: Use BibTeX to manage references and citations.
+%
+% INSTRUCTIONS:
+%   1. Complete the TODOs in this file AND in refs.bib.
+%   2. Compile: pdflatex → bibtex → pdflatex → pdflatex
+%      (Overleaf does this automatically.)
+% ============================================================
+
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage[numbers]{natbib}   % numeric citation style
+\usepackage{hyperref}
+
+\title{Working with References}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Computational fluid dynamics (CFD) has become an essential tool in
+engineering research \citep{versteeg2007}.
+The lattice Boltzmann method offers an alternative to traditional
+Navier--Stokes solvers \citep{kruger2017}.
+
+% TODO 1: Add a sentence that cites anderson2009 (already in refs.bib).
+
+% TODO 2: Use \citet{} (textual) instead of \citep{} (parenthetical)
+%          in a sentence. Notice the difference in output.
+
+
+\section{Literature Review}
+
+% TODO 3: Write 2--3 sentences that cite at least two different
+%          references. Try mixing \citet and \citep.
+
+
+\section{Conclusion}
+
+% TODO 4: Summarise the section and cite all three references at once
+%          using \citep{versteeg2007, kruger2017, anderson2009}.
+
+
+% --- Bibliography -------------------------------------------
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
