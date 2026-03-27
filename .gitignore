@@ -17,7 +17,7 @@
 
 # Build output (keep source, not compiled PDFs)
 # Remove the line below if you want to track PDFs
-*.pdf
+#*.pdf
 
 # Editor files
 *.swp
