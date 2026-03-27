@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "Introduction to LaTeX, Overleaf & Git"
+message: "If you use this material, please cite it as below."
+type: dataset
+authors:
+  - family-names: Bhamjee
+    given-names: Muaaz
+    orcid: "https://orcid.org/0000-0002-2697-4589"
+    affiliation: "University of Pretoria"
+repository-code: "https://github.com/muaazbhamjee/intro-to-latex"
+license: MIT
+date-released: "2026-03-27"
