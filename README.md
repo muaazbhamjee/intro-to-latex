@@ -75,9 +75,23 @@ Work through these in order during or after the lecture:
 
 Each folder contains a `.tex` file with `% TODO` comments marking where you should add your own content.
 
+## Citation
+
+If you use or adapt this material, please cite it as:
+
+```bibtex
+@misc{bhamjee2026latex,
+  author       = {Bhamjee, Muaaz},
+  title        = {Introduction to {LaTeX}, {Overleaf} \& {Git}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/muaazbhamjee/intro-to-latex}},
+  note         = {Lecture material, University of Pretoria},
+}
+```
+
 ## Licence
 
-This material is released under the [MIT Licence](LICENSE) — use, adapt, and redistribute freely with attribution.
+Released under the [GNU General Public Licence v3.0](LICENSE) — you are free to use, modify, and redistribute it under the same licence terms.
 
 ---
 
